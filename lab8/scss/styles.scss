@@ -1,0 +1,295 @@
+// Lab8: SCSS-версія стилів лабораторної роботи 7 (сторінка новин lpnu.ua)
+// Компіляція: sass --watch scss:css
+
+// ---------- Змінні: кольори ----------
+$primary-color: rgb(37, 39, 117);     // темно-синій фон header
+$secondary-color: rgb(0, 118, 168);   // синій колір посилань
+$text-color: #333333;
+$light-bg: rgb(246, 246, 246);
+$gray-color: rgb(117, 117, 117);
+$white: #ffffff;
+
+// ---------- Змінні: шрифти ----------
+$font-main: "Roboto", Arial, sans-serif;
+$font-condensed: "Roboto Condensed", Arial, sans-serif;
+$font-size-base: 16px;
+$font-size-small: 13px;
+$font-size-title: 24px;
+$font-size-title-mobile: 20px;
+$font-size-card: 18px;
+
+// ---------- Змінні: відступи ----------
+$gap: 30px;
+$padding: 15px;
+
+// ---------- Мапа брейкпоінтів ----------
+$breakpoints: (
+    mobile: 576px,
+    tablet: 768px,
+    desktop: 1024px
+);
+
+// ---------- Міксини ----------
+@mixin respond-to($breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint) {
+        @media (min-width: map-get($breakpoints, $breakpoint)) {
+            @content;
+        }
+    }
+}
+
+@mixin card-hover($shadow) {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        box-shadow: $shadow;
+    }
+}
+
+@mixin cover-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+// ---------- Базові стилі ----------
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: $font-main;
+    font-size: $font-size-base;
+    line-height: 1.428571;
+    color: $text-color;
+    background-color: $white;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px $padding;
+    background-color: #222222;
+    color: #bbbbbb;
+    font-size: $font-size-small;
+
+    a {
+        color: $white;
+    }
+}
+
+.container,
+.main-container {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 0 $padding;
+}
+
+.section-title {
+    margin: $padding 0 $gap;
+    font-family: $font-condensed;
+    font-size: $font-size-title-mobile;
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: center;
+
+    @include respond-to(tablet) {
+        font-size: $font-size-title;
+    }
+
+    a {
+        padding-bottom: 2px;
+        transition: opacity 0.3s ease;
+
+        &:hover {
+            opacity: 0.75;
+        }
+    }
+}
+
+// ---------- header#events_container ----------
+header#events_container {
+    padding: $gap 0;
+    background-color: $primary-color;
+    font-family: $font-condensed;
+
+    .section-title a {
+        color: $white;
+        border-bottom: 2px solid $white;
+    }
+
+    .events {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: $gap;
+
+        @include respond-to(tablet) {
+            flex-direction: row;
+        }
+
+        @include respond-to(desktop) {
+            flex-wrap: nowrap;
+        }
+    }
+
+    .event {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 100%;
+        color: $secondary-color;
+        background-color: $light-bg;
+        animation: fadeUp 0.6s ease both;
+        @include card-hover(0 8px 20px rgba(0, 0, 0, 0.35));
+
+        &:hover {
+            transform: translateY(-5px);
+        }
+
+        @include respond-to(tablet) {
+            flex: 0 0 calc((100% - #{$gap}) / 2);
+        }
+
+        @include respond-to(desktop) {
+            flex: 1 1 0;
+        }
+
+        img {
+            @include cover-image;
+        }
+
+        .event_date {
+            padding: $padding;
+            text-align: center;
+            background-color: $white;
+            border-bottom: 1px dotted $primary-color;
+        }
+
+        h3 {
+            flex-grow: 1;
+            margin: 0;
+            padding: $padding;
+            font-size: $font-size-card;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+    }
+}
+
+// ---------- main: Новини університету ----------
+.news-block {
+    .section-title {
+        margin: $gap 0;
+        font-weight: 400;
+
+        a {
+            color: $secondary-color;
+            border-bottom: 2px solid $secondary-color;
+        }
+    }
+
+    .news-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $gap;
+        margin-bottom: $gap;
+
+        @include respond-to(tablet) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @include respond-to(desktop) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    .news-card {
+        background-color: $light-bg;
+        animation: fadeUp 0.6s ease both;
+        @include card-hover(0 6px 16px rgba(0, 0, 0, 0.15));
+
+        @for $i from 2 through 8 {
+            &:nth-child(#{$i}) {
+                animation-delay: ($i - 1) * 0.05s;
+            }
+        }
+
+        &:hover .news_teaser img {
+            transform: scale(1.05);
+        }
+
+        .news_teaser {
+            overflow: hidden;
+            font-family: $font-condensed;
+            color: #444444;
+
+            img {
+                position: relative;
+                @include cover-image;
+                margin: 0 0 -12px;
+                border-bottom: 2px solid $gray-color;
+                transition: transform 0.4s ease;
+            }
+
+            span {
+                position: relative;
+                display: inline-block;
+                margin: 0 0 0 $padding;
+                padding: 5px 7px;
+                font-size: $font-size-small;
+                line-height: 1.43;
+                text-transform: uppercase;
+                color: $white;
+                background-color: $gray-color;
+            }
+        }
+
+        h3 {
+            margin: $padding 0 0;
+            padding: 0 $padding $padding;
+            font-size: $font-size-card;
+            font-weight: 700;
+            line-height: 21px;
+            color: $secondary-color;
+        }
+
+        a:hover h3 {
+            text-decoration: underline;
+        }
+    }
+}
+
+.page-footer {
+    padding: 20px $padding;
+    text-align: center;
+    font-size: 14px;
+    color: $white;
+    background-color: $primary-color;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
