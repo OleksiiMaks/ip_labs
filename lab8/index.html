@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab8 — Новини lpnu.ua (SCSS)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="topbar">
+        <a href="../index.html">← До списку робіт</a>
+        <span>Lab8: стилі сторінки з Lab7, переписані на SCSS (змінні, вкладеність, міксини, мапа брейкпоінтів)</span>
+    </div>
+
+    <!-- Варіант 1: header#events_container -->
+    <header id="events_container" aria-label="Upcoming Events">
+        <div class="container">
+            <h2 class="section-title"><a href="https://lpnu.ua/events">Незабаром у Львівській політехніці</a></h2>
+            <div class="events">
+                <a class="event" href="https://lpnu.ua/events/zaproshuiemo-vidvidaty-vystavku-kazkovi-vitrazhni-budynochky-ostapa-pavlovskoho-lisohorskoho">
+                    <img src="https://lpnu.ua/sites/default/files/styles/event_teaser/public/2026/11/25/events/38665/afishasayt-lp.jpeg?itok=-o3jNhWE" alt="Афіша виставки">
+                    <div class="event_date"><time>чт., 3 груд., 15:00</time> – <time>пт., 18 груд., 14:00</time></div>
+                    <h3>Запрошуємо відвідати виставку «Казкові вітражні будиночки Остапа Павловського-Лісогорського»</h3>
+                </a>
+                <a class="event" href="https://lpnu.ua/events/mizhnarodna-konferentsiia-dni-elektronnoho-uriaduvannia-u-tsentralnii-ta-skhidnii-yevropi">
+                    <img src="https://lpnu.ua/sites/default/files/styles/event_teaser/public/2026/4/9/events/35790/mo-conf-t.jpg?itok=FoOa8T7w" alt="Заставка конференції">
+                    <div class="event_date"><time>ср., 9 груд., 10:00</time> – <time>пт., 11 груд., 18:00</time></div>
+                    <h3>Міжнародна конференція «Дні електронного урядування у Центральній та Східній Європі»</h3>
+                </a>
+                <a class="event" href="https://lpnu.ua/events/nezlamni-ntb-zaproshuie-na-prezentatsiiu-knyhy-pro-antyradianskyi-sprotyv-studentiv">
+                    <img src="https://lpnu.ua/sites/default/files/styles/event_teaser/public/2026/12/10/events/38953/nezlamni-prezentaciya-knigi.png?itok=Vc2CQmBB" alt="Презентація книги «Незламні»">
+                    <div class="event_date"><time>пт., 11 груд., 17:30</time> – <time>пт., 11 груд., 19:00</time></div>
+                    <h3>«Незламні»: НТБ запрошує на презентацію книги про антирадянський спротив студентів-політехніків</h3>
+                </a>
+                <a class="event" href="https://lpnu.ua/events/mentalne-zdorovia-studentiv-hovoryty-rozumity-pidtrymuvaty">
+                    <img src="https://lpnu.ua/sites/default/files/styles/event_teaser/public/2026/12/8/events/38883/z14-grudnya10-1.jpg?itok=3wX5u70D" alt="Ментальне здоров'я студентів">
+                    <div class="event_date"><time>пн., 14 груд., 10:00</time> – <time>пн., 14 груд., 12:00</time></div>
+                    <h3>«Ментальне здоров’я студентів: говорити, розуміти, підтримувати»</h3>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="news-block">
+            <h2 class="section-title"><a href="https://lpnu.ua/news">Новини університету</a></h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <a href="https://lpnu.ua/news/prorektor-mykola-lohoida-predstavyv-lvivsku-politekhniku-na-pershomu-yaponsko-ukrainskomu">
+                        <div class="news_teaser">
+                            <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/10/news/38954/155-26.jpg?itok=WSM-swwF" alt="Заставка до матеріалу">
+                            <span>10 груд. 2026, 21:20</span>
+                        </div>
+                        <h3>Проректор Микола Логойда представив Львівську політехніку на першому Японсько-українському форумі ректорів</h3>
+                    </a>
+                </article>
+                <article class="news-card">
+                    <a href="https://lpnu.ua/news/lvivska-politekhnika-rozvyvatyme-spivpratsiu-z-natsionalnoiu-hvardiieiu-ukrainy">
+                        <div class="news_teaser">
+                            <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/10/news/38951/5592785493414696554747129626752872819072233058n.jpg?itok=j0GJFu8v" alt="Заставка до матеріалу">
+                            <span>10 груд. 2026, 14:57</span>
+                        </div>
+                        <h3>Львівська політехніка розвиватиме співпрацю з Національною гвардією України</h3>
+                    </a>
+                </article>
+                <article class="news-card">
+                    <a href="https://lpnu.ua/news/koly-mihratsiia-staie-pytanniam-maibutnoho-naukovyi-dialoh-pokolin-u-lvivskii-politekhnitsi">
+                        <div class="news_teaser">
+                            <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/10/news/38948/zobrazhennyaviber2026-12-0418-51-58-549.jpg?itok=WTn0aFIz" alt="Заставка до матеріалу">
+                            <span>10 груд. 2026, 14:05</span>
+                        </div>
+                        <h3>Коли міграція стає питанням майбутнього: науковий діалог поколінь у Львівській політехніці</h3>
+                    </a>
+                </article>
+                <article class="news-card">
+                    <a href="https://lpnu.ua/news/lvivska-politekhnika-ta-predstavnytstvo-mzs-ukrainy-u-lvovi-obhovoryly-perspektyvy">
+                        <div class="news_teaser">
+                            <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/10/news/38946/1whatsapp-image-2026-12-09-180605.jpg?itok=N43AGi2L" alt="Заставка до матеріалу">
+                            <span>10 груд. 2026, 13:15</span>
+                        </div>
+                        <h3>Львівська політехніка та Представництво МЗС України у Львові обговорили перспективи міжнародної співпраці</h3>
+                    </a>
+                </article>
+                <article class="news-card">
+                    <a href="https://lpnu.ua/news/yaponiia-ochyma-studentiv-u-lvivskii-politekhnitsi-vidbulasia-vidkryta-zustrich-z-uchasnykamy">
+                        <div class="news_teaser">
+                            <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/10/news/38947/20261204124150.jpg?itok=Sgt4lAFX" alt="Заставка до матеріалу">
+                            <span>10 груд. 2026, 13:05</span>
+                        </div>
+                        <h3>«Японія очима студентів»: у Львівській політехніці відбулася відкрита зустріч з учасниками стажування в Японії</h3>
+                    </a>
+                </article>
+                <article class="news-card">
+                    <a href="https://lpnu.ua/news/vizyt-do-tallinnskoho-tekhnolohichnoho-universytetu-novi-mozhlyvosti-naukovoi-spivpratsi">
+                        <div class="news_teaser">
+                            <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/10/news/38937/khkh1796402029954.jpg?itok=VoljIiRi" alt="Заставка до матеріалу">
+                            <span>10 груд. 2026, 12:43</span>
+                        </div>
+                        <h3>Візит до Талліннського технологічного університету: нові можливості наукової співпраці</h3>
+                    </a>
+                </article>
+                <article class="news-card">
+                    <a href="https://lpnu.ua/news/predstavnyky-ibib-vidvidaly-cheskyi-tekhnichnyi-universytet-u-prazi">
+                        <div class="news_teaser">
+                            <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/10/news/38934/osnovna.jpeg?itok=mdelAGaZ" alt="Заставка до матеріалу">
+                            <span>10 груд. 2026, 12:11</span>
+                        </div>
+                        <h3>Представники ІБІБ відвідали Чеський технічний університет у Празі</h3>
+                    </a>
+                </article>
+                <article class="news-card">
+                    <a href="https://lpnu.ua/news/vid-partnerstva-do-spilnykh-proiektiv-novi-mozhlyvosti-dlia-universytetskoi-spivpratsi">
+                        <div class="news_teaser">
+                            <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/10/news/38940/img7838.jpeg?itok=MkJjbptz" alt="Заставка до матеріалу">
+                            <span>10 груд. 2026, 11:40</span>
+                        </div>
+                        <h3>Від партнерства до спільних проєктів: нові можливості для університетської співпраці</h3>
+                    </a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>&copy; 2026 Олексій Максимович, ТК-41</p>
+    </footer>
+</body>
+</html>
