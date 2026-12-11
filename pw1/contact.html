@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти — Global Adventures Blog</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Контакти <span role="img" aria-label="лист">✉️</span></h1>
+        <p>Маєте питання чи хочете порадити наступне місто? Напишіть нам!</p>
+    </header>
+
+    <nav aria-label="Головне меню">
+        <ul>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="lviv.html">Львів</a></li>
+            <li><a href="barcelona.html">Барселона</a></li>
+            <li><a href="prague.html">Прага</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+            <li><a href="subscribe.html">Підписка</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Форма зворотного зв'язку</h2>
+            <form action="#" method="post">
+                <label for="name">Ім'я</label>
+                <input type="text" id="name" name="name" placeholder="Ваше ім'я" required>
+
+                <label for="email">Електронна пошта</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                <label for="subject">Тема повідомлення</label>
+                <input type="text" id="subject" name="subject" placeholder="Тема">
+
+                <label for="message">Повідомлення</label>
+                <textarea id="message" name="message" rows="6" placeholder="Ваше повідомлення..." required></textarea>
+
+                <button type="submit">Надіслати</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <nav aria-label="Корисні посилання">
+                <ul>
+                    <li><a href="#">Про нас</a></li>
+                    <li><a href="#">Політика конфіденційності</a></li>
+                    <li><a href="#">Умови використання</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="social-media">
+            <a href="#" aria-label="Faceblock">Faceblock</a>
+            <a href="#" aria-label="Tweety">Tweety</a>
+            <a href="#" aria-label="Instadrama">Instadrama</a>
+        </div>
+        <div>
+            <p>Email: <a href="mailto:adventures@example.com">adventures@example.com</a> · <a href="contact.html">Сторінка контактів</a></p>
+            <p>&copy; 2035 Олексій Максимович Adventures Blog.</p>
+            <p><a href="../index.html">← До списку робіт</a></p>
+        </div>
+    </footer>
+</body>
+</html>
