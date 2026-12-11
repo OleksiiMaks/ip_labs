@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETWORLD — Pet Store &amp; Beyond</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="logo" aria-label="PETWORLD — на головну">
+                <img src="assets/logo.svg" alt="" width="28" height="28">
+                <span>PETWORLD</span>
+            </a>
+            <nav aria-label="Main menu">
+                <ul class="menu">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#features">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn btn-blue">Contact us</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <h1>Pet Store<br>&amp; Beyond</h1>
+                    <p>This is a sample landing page, created with Figma and Anima. No coding involved.</p>
+                    <a href="#features" class="btn btn-yellow">Get Started</a>
+                </div>
+                <img class="hero-img" src="assets/hero-dogs.jpg" alt="Two small dogs in colorful jackets">
+            </div>
+        </section>
+
+        <section class="video" aria-label="Video">
+            <div class="container">
+                <div class="video-cover">
+                    <img src="assets/video-cover.png" alt="Husky eating a treat from a hand">
+                    <button class="play" type="button" aria-label="Play video">
+                        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="logos" aria-label="Our partners">
+            <div class="container logos-inner">
+                <span>Goodboy</span>
+                <span>Whiskers</span>
+                <span>PawPal</span>
+                <span>Fetch&amp;Co</span>
+                <span>Barkly</span>
+                <span>Petto</span>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <h2 class="section-title">Everything your pet needs</h2>
+                <div class="features-grid">
+                    <article class="feature">
+                        <div class="feature-icon">🦴</div>
+                        <h3>Healthy food</h3>
+                        <p>Balanced nutrition picked by vets for every age and breed.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon">✂️</div>
+                        <h3>Grooming</h3>
+                        <p>Bath, haircut and nail care by friendly professionals.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon">🩺</div>
+                        <h3>Vet care</h3>
+                        <p>Regular check-ups and vaccinations in one place.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon">🎾</div>
+                        <h3>Toys &amp; games</h3>
+                        <p>Fun accessories that keep your pet active and happy.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon">🏠</div>
+                        <h3>Pet hotel</h3>
+                        <p>Comfortable stay while you are on vacation.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Fast delivery</h3>
+                        <p>Order online and get everything at your door the same day.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonial" id="about">
+            <div class="container testimonial-inner">
+                <img src="assets/testimonial.jpg" alt="Portrait of a smiling customer in a hat">
+                <blockquote>
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p>PETWORLD is the only place where my dog is happier than at home. Great products, kind staff and the fastest delivery in town.</p>
+                    <footer>Jason Miller, <cite>happy customer</cite></footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="cta" id="contact">
+            <div class="container">
+                <div class="cta-card">
+                    <div class="cta-text">
+                        <h2>Let’s talk, woof!</h2>
+                        <p>Have a question about your pet? Drop us a line — we answer within an hour.</p>
+                        <a href="mailto:hello@petworld.example" class="btn btn-yellow">Contact Us</a>
+                    </div>
+                    <img src="assets/bulldog.jpg" alt="French bulldog lying on a yellow background">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-about">
+                <a href="#" class="logo"><img src="assets/logo.svg" alt="" width="28" height="28"><span>PETWORLD</span></a>
+                <p>Subscribe to our newsletter</p>
+                <form class="subscribe" action="#" method="post">
+                    <label for="footer-email" class="visually-hidden">Email</label>
+                    <input type="email" id="footer-email" placeholder="Your email" required>
+                    <button type="submit" class="btn btn-blue">Subscribe</button>
+                </form>
+            </div>
+            <nav class="footer-col" aria-label="Services">
+                <h4>Services</h4>
+                <a href="#">Food</a><a href="#">Grooming</a><a href="#">Vet care</a>
+            </nav>
+            <nav class="footer-col" aria-label="About">
+                <h4>About</h4>
+                <a href="#">Our story</a><a href="#">Team</a><a href="#">Careers</a>
+            </nav>
+            <nav class="footer-col" aria-label="Help">
+                <h4>Help</h4>
+                <a href="#">FAQ</a><a href="#">Delivery</a><a href="#">Contact</a>
+            </nav>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 PETWORLD. Made by Олексій Максимович, ТК-41 · <a href="../index.html">← До списку робіт</a></p>
+            <div class="social">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">t</a>
+                <a href="#" aria-label="Instagram">in</a>
+                <a href="#" aria-label="YouTube">▶</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
