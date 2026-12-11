@@ -1,0 +1,266 @@
+/* Lab7: Flexbox, Grid, transitions, animations. Стилі перенесені з https://lpnu.ua/ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.428571;
+    color: #333333;
+    background-color: #ffffff;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Верхня смуга */
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px;
+    background-color: #222222;
+    color: #bbbbbb;
+    font-size: 13px;
+}
+
+.topbar a {
+    color: #ffffff;
+}
+
+.container,
+.main-container {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Заголовки секцій */
+.section-title {
+    margin: 15px 0 30px;
+    font-family: "Roboto Condensed", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.section-title a {
+    padding-bottom: 2px;
+    transition: opacity 0.3s ease;
+}
+
+.section-title a:hover {
+    opacity: 0.75;
+}
+
+/* ---------- header#events_container (Flexbox) ---------- */
+header#events_container {
+    padding: 30px 0;
+    background-color: rgb(37, 39, 117);
+    font-family: "Roboto Condensed", Arial, sans-serif;
+}
+
+#events_container .section-title a {
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+.events {
+    display: flex;
+    flex-direction: column;          /* mobile: 1 колонка */
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 30px;
+}
+
+.event {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 100%;
+    color: rgb(0, 118, 168);
+    background-color: rgb(246, 246, 246);
+    animation: fadeUp 0.6s ease both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.event img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.event_date {
+    padding: 15px;
+    text-align: center;
+    background-color: #ffffff;
+    border-bottom: 1px dotted rgb(37, 39, 117);
+}
+
+.event h3 {
+    flex-grow: 1;
+    margin: 0;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+/* ---------- main: Новини університету (Grid) ---------- */
+.news-block .section-title {
+    margin: 30px 0;
+    font-weight: 400;
+}
+
+.news-block .section-title a {
+    color: rgb(0, 118, 168);
+    border-bottom: 2px solid rgb(0, 118, 168);
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 1fr;      /* mobile: 1 колонка */
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.news-card {
+    background-color: rgb(246, 246, 246);
+    animation: fadeUp 0.6s ease both;
+    transition: box-shadow 0.3s ease;
+}
+
+.news-card:nth-child(2) { animation-delay: 0.05s; }
+.news-card:nth-child(3) { animation-delay: 0.1s; }
+.news-card:nth-child(4) { animation-delay: 0.15s; }
+.news-card:nth-child(5) { animation-delay: 0.2s; }
+.news-card:nth-child(6) { animation-delay: 0.25s; }
+.news-card:nth-child(7) { animation-delay: 0.3s; }
+.news-card:nth-child(8) { animation-delay: 0.35s; }
+
+.news-card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.news_teaser {
+    overflow: hidden;
+    font-family: "Roboto Condensed", Arial, sans-serif;
+    color: #444444;
+}
+
+.news_teaser img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0 0 -12px;
+    border-bottom: 2px solid rgb(117, 117, 117);
+    transition: transform 0.4s ease;
+}
+
+.news-card:hover .news_teaser img {
+    transform: scale(1.05);
+}
+
+.news_teaser span {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 0 15px;
+    padding: 5px 7px;
+    font-size: 13px;
+    line-height: 1.43;
+    text-transform: uppercase;
+    color: #ffffff;
+    background-color: rgb(117, 117, 117);
+}
+
+.news-card h3 {
+    margin: 15px 0 0;
+    padding: 0 15px 15px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 21px;
+    color: rgb(0, 118, 168);
+}
+
+.news-card a:hover h3 {
+    text-decoration: underline;
+}
+
+.page-footer {
+    padding: 20px 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #ffffff;
+    background-color: rgb(37, 39, 117);
+}
+
+/* Анімація появи карток */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Брейкпоінти ---------- */
+
+/* Mobile: до 767px — 1 колонка (стилі за замовчуванням вище) */
+@media (max-width: 767px) {
+    .section-title {
+        font-size: 20px;
+    }
+}
+
+/* Tablet: 768px – 1023px — 2 колонки */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .events {
+        flex-direction: row;
+    }
+
+    .event {
+        flex: 0 0 calc((100% - 30px) / 2);
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop: 1024px і більше — 4 колонки */
+@media (min-width: 1024px) {
+    .events {
+        flex-direction: row;
+        flex-wrap: nowrap;
+    }
+
+    .event {
+        flex: 1 1 0;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
