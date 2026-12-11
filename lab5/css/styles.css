@@ -1,0 +1,154 @@
+/* Lab5: стилі блоку header#hero_container, перенесені з https://lpnu.ua/ через DevTools (вкладка Elements -> Computed) */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.428571;          /* 22.86px */
+    color: #333333;
+    background-color: #ffffff;
+}
+
+.back {
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+/* ---------- header#hero_container ---------- */
+header#hero_container {
+    display: block;
+    font-family: "Roboto Condensed", Arial, sans-serif;
+}
+
+/* Головне зображення новини */
+#hero {
+    position: relative;
+    min-height: 500px;
+    height: 500px;
+    background: rgb(46, 49, 146) url("https://lpnu.ua/sites/default/files/styles/hero/public/2026/11/19/news/38587/img2157.JPG?itok=qu8b2mdi") no-repeat center center;
+    background-size: cover;
+}
+
+/* Градієнтна тінь знизу */
+#hero .shadow {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    min-height: 270px;
+    height: 270px;
+    background-image: linear-gradient(rgba(46, 49, 146, 0), rgb(46, 49, 146));
+}
+
+#hero .container {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 970px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+#hero h2 {
+    margin: 0 0 40px;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 44px;              /* 1.1 */
+    text-align: center;
+}
+
+#hero h2 a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+#hero h2 a:hover {
+    text-decoration: underline;
+}
+
+/* Плитки-ярлики під зображенням */
+#block-lpnushortcutstop4 {
+    background-color: rgb(46, 49, 146);
+}
+
+#block-lpnushortcutstop4 .row {
+    display: block;
+    margin: 0;
+}
+
+/* clearfix для плаваючих колонок */
+#block-lpnushortcutstop4 .row::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+#block-lpnushortcutstop4 a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+.shortcut {
+    position: relative;
+    float: left;
+    width: 25%;
+    min-height: 124px;
+    height: 124px;
+    padding: 0 15px;
+    color: rgb(255, 255, 255);
+    transition: background-color 0.2s;
+}
+
+.shortcut-2,
+.shortcut-4 {
+    background-color: rgb(37, 39, 117);
+}
+
+.shortcut:hover {
+    background-color: rgb(0, 118, 168);
+}
+
+.shortcut h2 {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 22px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 19.8px;
+    text-align: center;
+}
+
+.shortcut h2 svg {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin: 0 5px 0 0;
+    vertical-align: -3px;
+    color: rgb(0, 161, 228);
+}
+
+/* Мобільні: 2 плитки в рядку (col-xs-6) */
+@media (max-width: 767px) {
+    .shortcut {
+        width: 50%;
+    }
+
+    #hero h2 {
+        font-size: 28px;
+        line-height: 32px;
+    }
+}
+
+.page-footer {
+    padding: 15px;
+    font-size: 14px;
+    color: #757575;
+    text-align: center;
+}
